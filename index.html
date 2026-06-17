@@ -194,6 +194,22 @@
         </div>
     </div>
     <script type="text/javascript">
+        // Khởi tạo tài khoản admin mặc định
+        (function() {
+            var users = JSON.parse(localStorage.getItem('users')) || {};
+            if (!users['admin@gmail.com']) {
+                users['admin@gmail.com'] = {
+                    scientist_code: '000000000000',
+                    scientist_name: 'Administrator',
+                    password: 'admin@123',
+                    role: 'admin',
+                    donvi: 'Đơn vị khác',
+                    allowSave: true,
+                    allowLogin: true
+                };
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+        })();
 
 // JavaScript cho hiệu ứng loader và chuyển đổi view
         var body = document.body,
